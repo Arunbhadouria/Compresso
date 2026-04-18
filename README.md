@@ -3,7 +3,7 @@
 
 **Compresso** is a high-performance web application designed for compressing and decompressing files using a custom **Huffman Coding** algorithm. Built with a focus on education and utility, it features a clean SaaS-like interface and a dedicated visual laboratory to understand the data science behind compression.
 
-![Screenshot Placeholder](https://via.placeholder.com/800x400?text=Compresso+UI+Overview)
+![Compresso UI](screenshot.png)
 
 ---
 
