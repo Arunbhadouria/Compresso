@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Algorithm Laboratory | Compresso{% endblock %}
+
+{% block content %}
+<section id="lab-section" class="container standalone-lab">
+    <h1 class="section-title">Algorithm <span>Laboratory</span></h1>
+    <p class="section-subtitle">Experiment with Huffman Encoding and visualize the tree construction process.</p>
+
+    <div class="lab-card">
+        <div class="lab-controls">
+            <div class="input-group">
+                <textarea id="lab-input" placeholder="Type something to visualize Huffman encoding..."></textarea>
+                <button id="run-lab" class="btn-primary">Visualize Text</button>
+            </div>
+
+            <div id="viz-controls" class="hidden">
+                <div class="playback-controls">
+                    <button id="prev-step" class="btn-step">Back</button>
+                    <button id="play-pause" class="btn-step">Play</button>
+                    <button id="next-step" class="btn-step">Next</button>
+                    <button id="reset-viz" class="btn-step">Reset</button>
+                </div>
+                <div class="progress-container">
+                    <div id="viz-progress-bar"></div>
+                </div>
+                <span id="step-label">Step 0 / 0</span>
+            </div>
+        </div>
+
+        <div class="viz-viewport-standalone">
+            <div id="frequency-panel" class="viz-panel">
+                <h3>Frequencies</h3>
+                <div id="freq-list"></div>
+            </div>
+            <div id="tree-panel" class="viz-panel main-tree">
+                <svg id="tree-svg"></svg>
+            </div>
+            <div id="codes-panel" class="viz-panel">
+                <h3>Resulting Codes</h3>
+                <div id="codes-list"></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/visualizer.js') }}"></script>
+{% endblock %}

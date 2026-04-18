@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero container">
+    <h1>Compress Files with <span>Elegance</span></h1>
+    <p>Fast, secure, and smart compression for texts, binaries, and <span>audio files</span>.</p>
+</section>
+
+<section class="app-container container">
+    <!-- upload-card -->
+    <div class="upload-card">
+        <div class="toggle-group">
+            <button id="compress-mode" class="active">Compress</button>
+            <button id="decompress-mode">Decompress</button>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="upload-icon">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <p>Drag & drop file or <span>browse</span></p>
+                <input type="file" id="file-input" accept=".txt,.pdf,.doc,.docx,.mp3,.wav,.ogg,.flac,.m4a" hidden>
+            </div>
+        </div>
+
+        <div id="process-info" class="hidden">
+            <div class="file-details">
+                <span id="selected-filename">filename.txt</span>
+                <button id="cancel-file">Remove</button>
+            </div>
+            <button id="process-btn" class="btn-primary">Process File</button>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Processing your file...</p>
+        </div>
+    </div>
+
+    <div id="result-card" class="result-card hidden">
+        <div class="success-header">
+            <div class="check-icon">✓</div>
+            <h2>Processing Complete!</h2>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="label">Original Size</span>
+                <span class="value" id="orig-size">0 KB</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Compressed Size</span>
+                <span class="value" id="comp-size">0 KB</span>
+            </div>
+            <div class="stat-item">
+                <span class="label">Space Saved</span>
+                <span class="value accent" id="saved-percent">0%</span>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-wrapper">
+                <canvas id="barChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        <div class="action-footer">
+            <a id="download-link" href="#" class="btn-primary">Download Result</a>
+            <button id="send-to-lab" class="btn-secondary">Send to Lab</button>
+            <button id="reset-btn" class="btn-text" style="display:block; width:100%; margin-top:0.5rem">New Compression</button>
+        </div>
+    </div>
+</section>
+
+<section id="history-section" class="container hidden">
+    <h2 class="section-title">My Compression History</h2>
+    <div class="history-card">
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Mode</th>
+                    <th>Original</th>
+                    <th>Compressed</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="history-body">
+                <!-- History items will be injected here -->
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

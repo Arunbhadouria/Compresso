@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}How it Works | Huffman Compression Explained{% endblock %}
+
+{% block content %}
+<div class="container learn-page">
+    <section class="hero">
+        <h1>How <span>Huffman</span> Works</h1>
+        <p>Huffman coding is an efficient algorithm used for lossless data compression. It uses a variable-length code table for encoding source symbols, based on their estimated probability of occurrence.</p>
+    </section>
+
+    <div class="learn-container">
+        <!-- Step 1 -->
+        <div class="step-card">
+            <div class="step-badge">Phase 01</div>
+            <div class="step-content">
+                <h2>Character Frequency Mapping</h2>
+                <p>The first step is to count how many times each unique character appears in the data. Symbols that appear more frequently will eventually be assigned shorter bit sequences.</p>
+                <div class="example-box">
+                    <strong>Example: "BEEP"</strong>
+                    <div class="freq-table">
+                        <div class="freq-item"><span>B</span> : 1</div>
+                        <div class="freq-item"><span>E</span> : 2</div>
+                        <div class="freq-item"><span>P</span> : 1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+            <div class="step-badge">Phase 02</div>
+            <div class="step-content">
+                <h2>Initialize Priority Queue</h2>
+                <p>Create a leaf node for each character and add it to a priority queue (Min-Heap). The queue sorts nodes by frequency in ascending order.</p>
+                <div class="visual-queue">
+                    <div class="queue-item"><span>B</span>(1)</div>
+                    <div class="queue-item"><span>P</span>(1)</div>
+                    <div class="queue-item highlight"><span>E</span>(2)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+            <div class="step-badge">Phase 03</div>
+            <div class="step-content">
+                <h2>Building the Huffman Tree</h2>
+                <p>The core of the algorithm happens here. We repeatedly extract the two nodes with the lowest frequencies and merge them into a new internal node.</p>
+                <div class="tree-explanation">
+                    <div class="merge-demo">
+                        <div class="nodes-to-merge">
+                            <span class="node">B(1)</span> + <span class="node">P(1)</span>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="new-node">Parent(2)</div>
+                    </div>
+                    <p class="subtext">Repeat until only one node (the root) remains in the queue.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+            <div class="step-badge">Phase 04</div>
+            <div class="step-content">
+                <h2>Assigning Binary Codes</h2>
+                <p>Traverse the tree from the root to each leaf. Assign '0' for moving left and '1' for moving right. The path to each leaf becomes its unique binary code.</p>
+                <div class="final-codes">
+                    <div class="code-item">
+                        <span class="char">E</span>
+                        <span class="binary">0</span>
+                    </div>
+                    <div class="code-item">
+                        <span class="char">B</span>
+                        <span class="binary">10</span>
+                    </div>
+                    <div class="code-item">
+                        <span class="char">P</span>
+                        <span class="binary">11</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <h2>The Result: Compression!</h2>
+            <p>Originally, each character in "BEEP" would take 8 bits (32 bits total). With Huffman coding:</p>
+            <div class="comparison-card">
+                <div class="comp-item">
+                    <span class="label">B (10)</span> + <span class="label">E (0)</span> + <span class="label">E (0)</span> + <span class="label">P (11)</span>
+                </div>
+                <div class="comp-item result">
+                    <strong>10 0 0 11</strong> = 6 bits total!
+                </div>
+                <div class="comp-item savings">
+                    <strong>81% Space Saved</strong>
+                </div>
+            </div>
+            <a href="/lab" class="btn-primary" style="margin-top: 2rem;">Try it Yourself in the Lab</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

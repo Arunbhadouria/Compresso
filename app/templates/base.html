@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Compresso | Modern File Compression{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/visualizer.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo" style="text-decoration:none; color:inherit;">Compre<span>sso</span></a>
+            <ul class="nav-links">
+                <li id="nav-history" class="{% if not current_user.is_authenticated %}hidden{% endif %}">
+                    <a href="/#history-section">My History</a>
+                </li>
+                <li id="nav-lab">
+                    <a href="/lab" class="{% if request.path == '/lab' %}active{% endif %}">Algorithm Lab</a>
+                </li>
+                <li id="nav-learn">
+                    <a href="/learn" class="{% if request.path == '/learn' %}active{% endif %}">How it Works</a>
+                </li>
+                {% if current_user.is_authenticated %}
+                <li id="user-info">
+                    <span id="welcome-msg">Hi, {{ current_user.email.split('@')[0] }}</span>
+                    <a href="/logout" class="btn-text">Logout</a>
+                </li>
+                {% else %}
+                <li id="auth-links">
+                    <button id="open-login" class="btn-text">Login</button>
+                    <button id="open-signup" class="btn-outline">Sign Up</button>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Modals (Common across pages) -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Welcome Back</h2>
+            <p class="form-subtitle">Login to access your history</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="form-footer">Don't have an account? <span id="switch-to-signup">Sign up</span></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create Account</h2>
+            <p class="form-subtitle">Start compressing with style</p>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            <p class="form-footer">Already have an account? <span id="switch-to-login">Login</span></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>
